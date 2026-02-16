@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>التقارير اليومية</title>
+    <style>
+        body {
+            font-family: Arial;
+            direction: rtl;
+            text-align: center;
+        }
+
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        h1 {
+            background: #2196f3;
+            color: white;
+            padding: 15px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📊 التقارير اليومية</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>التاريخ</th>
+            <th>إجمالي الفاتورة</th>
+        </tr>
+    </thead>
+    <tbody id="report-body"></tbody>
+</table>
+
+<h2>إجمالي اليوم: <span id="daily-total">0</span> جنيه</h2>
+
+<button onclick="clearReports()">🗑 مسح التقارير</button>
+
+<script>
+let sales = JSON.parse(localStorage.getItem("sales")) || [];
+let reportBody = document.getElementById("report-body");
+let dailyTotal = 0;
+
+sales.forEach(sale => {
+    let row = `
+        <tr>
+            <td>${sale.date}</td>
+            <td>${sale.total}</td>
+        </tr>
+    `;
+    reportBody.innerHTML += row;
+    dailyTotal += sale.total;
+});
+
+document.getElementById("daily-total").textContent = dailyTotal;
+
+function clearReports() {
+    localStorage.removeItem("sales");
+    location.reload();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>نظام كاشير مطعم</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>نظام كاشير المطعم</h1>
+
+<div class="container">
+
+    <!-- المنتجات -->
+    <div class="products">
+        <h2>المنتجات</h2>
+
+        <div id="products-list">
+            <button onclick="addItem('برجر', 25)">🍔 برجر - 25</button>
+            <button onclick="addItem('بيتزا', 40)">🍕 بيتزا - 40</button>
+            <button onclick="addItem('عصير', 10)">🥤 عصير - 10</button>
+            <button onclick="addItem('شاورما', 30)">🌯 شاورما - 30</button>
+        </div>
+
+        <hr>
+
+        <h3>إضافة منتج جديد</h3>
+        <input type="text" id="newName" placeholder="اسم المنتج">
+        <input type="number" id="newPrice" placeholder="السعر">
+        <button onclick="addNewProduct()">➕ إضافة منتج</button>
+
+        <br><br>
+        <a href="reports.html">📊 عرض التقارير اليومية</a>
+    </div>
+
+    <!-- الفاتورة -->
+    <div class="cart">
+        <h2>الفاتورة</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>المنتج</th>
+                    <th>السعر</th>
+                    <th>الكمية</th>
+                    <th>المجموع</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody id="cart-body"></tbody>
+        </table>
+
+        <h3>الإجمالي: <span id="total">0</span> جنيه</h3>
+
+        <div class="payment">
+            <input type="number" id="paid" placeholder="المبلغ المدفوع">
+            <button onclick="calculateChange()">احسب الباقي</button>
+            <h3>الباقي: <span id="change">0</span> جنيه</h3>
+        </div>
+
+        <button class="clear-btn" onclick="clearCart()">مسح الفاتورة</button>
+        <button onclick="printInvoice()">🖨 طباعة الفاتورة</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
